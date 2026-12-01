@@ -1,0 +1,21 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="mobsconsent"
+version="0.1.0"
+displayName="Mobs Consent"
+authors="MobsConsent contributors"
+description='''Hostile mobs ask players for permission before targeting them. Early development build.'''
+[[dependencies.mobsconsent]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.235,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.mobsconsent]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"

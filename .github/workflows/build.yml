@@ -1,0 +1,23 @@
+name: Build
+on:
+  push:
+    branches: [ main, mobsconsent-development ]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - run: gradle clean build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mobsconsent-build
+          path: build/libs/*.jar
